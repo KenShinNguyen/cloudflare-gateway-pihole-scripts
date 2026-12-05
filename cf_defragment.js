@@ -4,7 +4,7 @@ import {
   upsertZeroTrustSNIRule,
   deleteZeroTrustListsOneByOne
 } from "./lib/api.js";
-import { BLOCK_BASED_ON_SNI } from "./lib/constants.js";
+import { BLOCK_BASED_ON_SNI, RULE_NAME } from "./lib/constants.js";
 import { notifyWebhook } from "./lib/utils.js";
 
 // Defragment the lists and rewrite the rules
@@ -15,12 +15,12 @@ const { emptyLists, nonEmptyLists, stats } = await defragmentZeroTrustLists();
 if (emptyLists.length > 0) {
   console.log('Updating rules...');
   // We have any empty lists, first rewrite the rule(s) using the non-empty lists
-  await upsertZeroTrustDNSRule(nonEmptyLists, "CGPS Filter Lists");
+  await upsertZeroTrustDNSRule(nonEmptyLists, RULE_NAME);
 
   // Optionally create a rule that matches the SNI.
   // This only works for users who proxy their traffic through Cloudflare.
   if (BLOCK_BASED_ON_SNI) {
-    await upsertZeroTrustSNIRule(nonEmptyLists, "CGPS Filter Lists - SNI Based Filtering");
+    await upsertZeroTrustSNIRule(nonEmptyLists, `${RULE_NAME} - SNI Based Filtering`);
   }
 
   // Now the lists are no longer referenced, we can delete them
