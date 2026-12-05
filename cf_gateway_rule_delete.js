@@ -1,5 +1,5 @@
 import { deleteZeroTrustRule, getZeroTrustRules } from "./lib/api.js";
-import { DELETION_ENABLED } from "./lib/constants.js";
+import { DELETION_ENABLED, RULE_NAME } from "./lib/constants.js";
 import { notifyWebhook } from "./lib/utils.js";
 
 if (!DELETION_ENABLED) {
@@ -10,7 +10,7 @@ if (!DELETION_ENABLED) {
 }
 
 const { result: rules } = await getZeroTrustRules();
-const cgpsRules = rules.filter(({ name }) => name.startsWith("CGPS Filter Lists"));
+const cgpsRules = rules.filter(({ name }) => name.startsWith(RULE_NAME));
 
 (async () => {
   if (!cgpsRules.length) {

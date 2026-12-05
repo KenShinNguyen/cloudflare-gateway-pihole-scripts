@@ -2,7 +2,7 @@ import {
   deleteZeroTrustListsOneByOne,
   getZeroTrustLists,
 } from "./lib/api.js";
-import { DELETION_ENABLED } from "./lib/constants.js";
+import { DELETION_ENABLED, LIST_PREFIX } from "./lib/constants.js";
 import { notifyWebhook } from "./lib/utils.js";
 
 if (!DELETION_ENABLED) {
@@ -22,7 +22,7 @@ if (!DELETION_ENABLED) {
     return;
   }
 
-  const cgpsLists = lists.filter(({ name }) => name.startsWith("CGPS List"));
+  const cgpsLists = lists.filter(({ name }) => name.startsWith(LIST_PREFIX));
 
   if (!cgpsLists.length) {
     console.warn(

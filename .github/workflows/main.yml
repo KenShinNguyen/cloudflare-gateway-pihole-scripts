@@ -19,11 +19,11 @@ jobs:
   cgps:
     runs-on: ubuntu-latest
     steps:
+      # Run this fork's own code: it names its lists "CGPS Ads List" so they do not
+      # collide with the security lists Serverless-Edge-DNS-Gateway keeps under
+      # upstream's "CGPS List" names on the same account.
       - name: Checkout
         uses: actions/checkout@v6
-        with:
-          repository: "mrrfv/cloudflare-gateway-pihole-scripts"
-          ref: "v1"
 
       - name: Install Node.js
         uses: actions/setup-node@v6
